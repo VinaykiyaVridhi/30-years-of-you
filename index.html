@@ -216,6 +216,8 @@ font-family:'Caveat',cursive; font-size:19px; color:var(--green-deep); display:n
 .back-link{ font-size:14px; color:#7c7460; text-decoration:underline; background:none; border:none; margin-bottom:22px; display:inline-block;}
 #view-diary{ min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:26px 14px 40px; }
 .diary-topbar{ width:100%; max-width:980px; display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+body.view-only .diary-topbar{ display:none; }
+body.view-only #view-diary{ padding-top:40px; }
 .diary-title-mini{ font-family:'Homemade Apple',cursive; font-size:26px; color:var(--green-deep); }
 .diary-toc-btn{ background:var(--green-deep); color:var(--paper); border:none; padding:9px 16px; border-radius:4px; font-size:14px; letter-spacing:.03em; }
 @media print{
@@ -565,6 +567,7 @@ if(mode === 'admin'){
   goTo('admin');
 } else if(mode === 'view'){
   document.body.classList.add('public-mode');
+  document.body.classList.add('view-only');
   goTo('diary');
 } else {
   document.body.classList.add('public-mode');
@@ -697,7 +700,7 @@ function pageHTML(p){
   }
   if(p.type==='love'){
     let items = loveList.map((t,i)=>`<div class="love-item"><span class="love-num">#${String(i+1).padStart(2,'0')}</span><p>${t}</p></div>`).join('');
-    return `<h3 class="pg-heading">30 Things We Love About You</h3><div class="love-grid">${items}</div>`;
+    return `<h3 class="pg-heading">30 Thing I Love About You</h3><div class="love-grid">${items}</div>`;
   }
   if(p.type==='final'){
     return `<div class="cover-page" style="position:absolute;inset:0;">
