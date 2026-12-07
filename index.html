@@ -79,9 +79,10 @@ body.public-mode #view-landing .float-photo{ display:none; }
 body.public-mode #view-form.active{ display:flex; justify-content:center; }
 body.mode-submit #view-diary{ display:none !important; }
 #view-landing{
-min-height:100vh; display:flex; align-items:center; justify-content:center;
+min-height:100vh; align-items:center; justify-content:center;
 position:relative; overflow:hidden;
 }
+#view-landing.active{ display:flex; }
 .landing-bg{
 position:absolute; inset:0; z-index:0;
 background:
@@ -162,7 +163,8 @@ display:inline-block; position:relative;
 position:absolute; bottom:8px; left:14px; right:10px; font-family:'Caveat',cursive;
 font-size:16px; color:#3a3a34;
 }
-#view-form{ padding:70px 20px 100px; display:flex; justify-content:center; }
+#view-form{ padding:70px 20px 100px; }
+#view-form.active{ display:flex; justify-content:center; }
 .form-sheet{
 background:var(--paper-warm); max-width:640px; width:100%;
 border-radius:6px; padding:48px 40px 44px; position:relative;
@@ -214,10 +216,16 @@ font-family:'Caveat',cursive; font-size:19px; color:var(--green-deep); display:n
 }
 .confirm-msg.show{ display:block; animation:fadeUp .5s ease both; }
 .back-link{ font-size:14px; color:#7c7460; text-decoration:underline; background:none; border:none; margin-bottom:22px; display:inline-block;}
-#view-diary{ min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:26px 14px 40px; }
+#view-diary{ min-height:100vh; flex-direction:column; align-items:center; padding:26px 14px 40px; }
+#view-diary.active{ display:flex; }
 .diary-topbar{ width:100%; max-width:980px; display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
 body.view-only .diary-topbar{ display:none; }
 body.view-only #view-diary{ padding-top:40px; }
+.download-pdf-float{
+position:fixed; top:14px; right:14px; z-index:200;
+background:var(--green-deep); color:var(--paper); border:none; padding:9px 16px;
+border-radius:999px; font-size:13.5px; letter-spacing:.02em; box-shadow:0 6px 16px rgba(41,32,20,0.3);
+}
 .diary-title-mini{ font-family:'Homemade Apple',cursive; font-size:26px; color:var(--green-deep); }
 .diary-toc-btn{ background:var(--green-deep); color:var(--paper); border:none; padding:9px 16px; border-radius:4px; font-size:14px; letter-spacing:.03em; }
 @media print{
@@ -267,12 +275,18 @@ backface-visibility:hidden;
 .page-face.turning-out, .page-face.turning-in{ animation:none; }
 }
 .pg-relationship{ font-family:'Caveat',cursive; color:var(--burgundy); font-size:18px; margin:0 0 2px;}
-.pg-heading{ font-family:'Homemade Apple',cursive; font-size:32px; color:var(--green-deep); margin:0 0 14px; }
+.pg-heading{ font-family:'Homemade Apple',cursive; font-size:32px; color:var(--green-deep); margin:0 0 28px; line-height:1.3; }
 .pg-body-grid{ display:flex; gap:22px; align-items:flex-start; }
 .pg-photo-strip{ display:flex; flex-direction:column; gap:14px; flex-shrink:0; }
 .pg-photo{ width:150px; transform:rotate(-3deg); }
-.pg-photo:nth-child(even){ transform:rotate(2deg); }
 .pg-photo img{ height:150px; }
+.photo-booth-strip{
+background:#fff; padding:10px; flex-shrink:0; width:150px;
+box-shadow:0 12px 22px rgba(41,32,20,0.28); transform:rotate(-1.5deg);
+}
+.booth-frame{ margin:0; }
+.booth-frame img{ display:block; width:100%; height:120px; object-fit:cover; filter:saturate(0.94) contrast(1.03); }
+.booth-frame:not(:last-child){ border-bottom:2px dashed var(--paper-edge); padding-bottom:6px; margin-bottom:6px; }
 .pg-text{ flex:1; min-width:220px; font-size:18px; line-height:1.7; color:#3a3931; }
 .love-grid{
 display:grid; grid-template-columns:repeat(auto-fill, minmax(150px,1fr)); gap:14px;
@@ -296,6 +310,8 @@ box-shadow:0 4px 10px rgba(41,32,20,0.1);
 .pg-photo{ width:100px; }
 .pg-photo img{ height:100px; }
 .pg-photo-strip{ gap:10px; }
+.photo-booth-strip{ width:100px; }
+.booth-frame img{ height:85px; }
 }
 #view-admin{ padding:40px 22px 80px; max-width:1080px; margin:0 auto; }
 .admin-head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:28px;}
@@ -386,8 +402,8 @@ tr.dragging{ opacity:0.4; }
 <section id="view-diary" class="view">
 <div class="diary-topbar">
 <span class="diary-title-mini">30 Years of You</span>
-<button class="diary-toc-btn" id="downloadPdfBtn">📥 Download as PDF</button>
 </div>
+<button class="download-pdf-float" id="downloadPdfBtn">📥 Download as PDF</button>
 <div class="book-wrap" id="bookWrap">
 <button class="flip-btn" id="prevBtn" aria-label="Previous page">‹</button>
 <div class="book" id="book"></div>
@@ -468,10 +484,14 @@ async function apiPost(body){
 let adminData = [];      // entries currently shown (diary or admin table)
 let publishState = true;
 
+function formatName(name){
+  return (name || '').split(' ').filter(Boolean).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+}
+
 function rowToEntry(row){
   return {
     id: row.id,
-    name: row.name || 'Anonymous',
+    name: formatName(row.name) || 'Anonymous',
     text: row.message || '',
     photo: (row.photos && row.photos[0]) || '',
     photos: row.photos || [],
@@ -688,8 +708,9 @@ function pageHTML(p){
   }
   if(p.type==='entry'){
     const e = p.data;
-    const polaroids = e.photos.map(url=>`<figure class="polaroid pg-photo"><img src="${url}" alt=""><figcaption>${e.name}</figcaption></figure>`).join('');
-    const strip = e.photos.length ? `<div class="pg-photo-strip">${polaroids}</div>` : '';
+    const single = e.photos.length === 1;
+    const photoFrames = e.photos.map(url=>`<figure class="${single ? 'polaroid pg-photo' : 'booth-frame'}"><img src="${url}" alt=""></figure>`).join('');
+    const strip = e.photos.length ? `<div class="${single ? 'pg-photo-strip' : 'photo-booth-strip'}">${photoFrames}</div>` : '';
     return `<div style="position:relative;height:100%;">
       <h3 class="pg-heading">A message from ${e.name}</h3>
       <div class="pg-body-grid">
