@@ -302,12 +302,38 @@ box-shadow:0 4px 10px rgba(41,32,20,0.1);
 .love-item:nth-child(3n+1) p{ font-family:'Caveat',cursive; font-size:18px; }
 .love-item:nth-child(3n+2) p{ font-family:'EB Garamond',serif; font-style:italic; }
 .love-item:nth-child(3n+3) p{ font-family:'Cormorant Garamond',serif; }
+
+/* ---- the love-list page: romantic, deliberately different from the rest of the book ---- */
+.love-page{
+background:
+radial-gradient(ellipse 70% 50% at 20% 0%, rgba(122,46,51,0.12), transparent 60%),
+radial-gradient(ellipse 60% 50% at 100% 100%, rgba(184,147,90,0.14), transparent 55%),
+linear-gradient(160deg, #fdf3f0, #fbe9e6 55%, #f7ded9);
+padding:38px 40px 30px;
+}
+.love-page .pg-heading{
+font-family:'Homemade Apple',cursive; text-align:center; font-size:40px;
+color:var(--burgundy); text-shadow:0 1px 0 rgba(255,255,255,0.6);
+}
+.love-page .pg-heading::after{
+content:"♥ ♥ ♥"; display:block; font-size:13px; letter-spacing:6px; color:var(--gold);
+margin-top:8px; font-family:'Cormorant Garamond',serif;
+}
+.love-page .love-item{
+background:rgba(255,255,255,0.7); border:1px solid rgba(122,46,51,0.15);
+box-shadow:0 6px 14px rgba(122,46,51,0.1);
+}
+.love-page .love-num{ display:none; }
+.love-page .love-item::before{
+content:"♡"; color:var(--burgundy-soft); font-size:15px; margin-right:6px;
+}
+.love-page .love-item p{ display:inline; }
 .cover-page{ display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:radial-gradient(ellipse at 50% 30%, rgba(184,147,90,0.12), transparent 60%);}
 .cover-page h1{ font-family:'Homemade Apple',cursive; font-size:44px; color:var(--green-deep); margin:0;}
 .cover-page p{ font-style:italic; color:#6b6a5f; margin-top:10px;}
 .cover-page-photo{
 background-image: var(--cover-photo-url);
-background-size:cover; background-position:center center; background-repeat:no-repeat;
+background-size:92%; background-position:center center; background-repeat:no-repeat; background-color:var(--green-deep);
 }
 .cover-page-photo::before{
 content:""; position:absolute; inset:0;
@@ -732,7 +758,10 @@ function pageHTML(p){
   }
   if(p.type==='love'){
     let items = loveList.map((t,i)=>`<div class="love-item"><span class="love-num">#${String(i+1).padStart(2,'0')}</span><p>${t}</p></div>`).join('');
-    return `<h3 class="pg-heading">30 Thing I Love About You</h3><div class="love-grid">${items}</div>`;
+    return `<div class="love-page" style="position:absolute;inset:0;overflow-y:auto;">
+      <h3 class="pg-heading">30 Thing I Love About You</h3>
+      <div class="love-grid">${items}</div>
+    </div>`;
   }
   if(p.type==='final'){
     return `<div class="cover-page" style="position:absolute;inset:0;">
