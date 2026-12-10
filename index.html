@@ -282,11 +282,11 @@ backface-visibility:hidden;
 .pg-photo{ width:190px; transform:rotate(-3deg); }
 .pg-photo img{ max-height:190px; }
 .photo-booth-strip{
-background:#fff; padding:10px; flex-shrink:0; width:190px;
-box-shadow:0 12px 22px rgba(41,32,20,0.28); transform:rotate(-1.5deg);
+background:#fff; padding:10px; flex-shrink:0; width:240px;
+box-shadow:0 10px 22px rgba(41,32,20,0.28); transform:rotate(-1.5deg);
 }
 .booth-frame{ margin:0; }
-.booth-frame img{ display:block; width:100%; height:120px; object-fit:cover; filter:saturate(0.94) contrast(1.03); }
+.booth-frame img{ display:block; width:100%; height:auto; max-height:260px; object-fit:contain; filter:saturate(0.94) contrast(1.03); }
 .booth-frame:not(:last-child){ border-bottom:2px dashed var(--paper-edge); padding-bottom:6px; margin-bottom:6px; }
 .pg-text{ flex:1; min-width:220px; font-size:18px; line-height:1.7; color:#3a3931; }
 .love-grid{
