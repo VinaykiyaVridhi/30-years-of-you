@@ -279,10 +279,10 @@ backface-visibility:hidden;
 .pg-heading{ font-family:'Homemade Apple',cursive; font-size:32px; color:var(--green-deep); margin:0 0 28px; line-height:1.3; }
 .pg-body-grid{ display:flex; gap:22px; align-items:flex-start; }
 .pg-photo-strip{ display:flex; flex-direction:column; gap:14px; flex-shrink:0; }
-.pg-photo{ width:150px; transform:rotate(-3deg); }
-.pg-photo img{ height:150px; }
+.pg-photo{ width:190px; transform:rotate(-3deg); }
+.pg-photo img{ height:190px; }
 .photo-booth-strip{
-background:#fff; padding:10px; flex-shrink:0; width:150px;
+background:#fff; padding:10px; flex-shrink:0; width:190px;
 box-shadow:0 12px 22px rgba(41,32,20,0.28); transform:rotate(-1.5deg);
 }
 .booth-frame{ margin:0; }
@@ -568,14 +568,12 @@ const loveList = [
   "I love when you sing.",
   "I love your big hugs.",
   "I love your smile.",
-  "I love how you nerd out with your drone.",
-  "I love when you laugh at your own jokes when they are really stupid because then it makes me laugh.",
-  "I love our Netflix and Chill nights.",
-  "I love how you love me.",
+  "I love the nerd in you.",
+  "I love when you laugh at your own jokes.",
+  "I love our Netflix and wine nights.",
+  "I love how patient you are with me.",
   "I love the way you laugh when I tickle you.",
-  "I love your bum! Cutest bum ever! haha.",
-  "I love that you are outgoing.",
-  "I love that you open yourself up to me (we are getting there).",
+  "I love your bum, haha.",
   "I love how you're always just adorably cute.",
   "I love that we can do nothing at all and be content.",
   "I love that with you I can be myself.",
@@ -589,7 +587,9 @@ const loveList = [
   "I love our late-night talks about random things.",
   "I love how safe I feel wrapped in your arms.",
   "I love the little inside jokes we share.",
-  "I love that you are my favorite part of every single day."
+  "I love that you are my favorite part of every single day.",
+  "I love how you still get excited to tell me about your day.",
+  "I love knowing I get to marry you."
 ];
 
 /* ===================== VIEW SWITCHING ===================== */
@@ -738,9 +738,9 @@ function buildPages(){
 function pageHTML(p){
   if(p.type==='cover'){
     return `<div class="cover-page cover-page-photo" style="position:absolute;inset:0;">
-      <h1>30 Years of You</h1>
+      <h1>30  Years  of  You</h1>
       <p>a diary, written by everyone who loves you</p>
-      <p class="hand" style="margin-top:24px;font-size:17px;color:#fff;position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,0.5);">turn the page to begin →</p>
+      <p class="hand" style="margin-top:24px;font-size:17px;color:#fff;position:relative;z-index:1;text-shadow:0 2px 10px rgba(0,0,0,0.5);">lets begin →</p>
     </div>`;
   }
   if(p.type==='entry'){
@@ -759,7 +759,7 @@ function pageHTML(p){
   if(p.type==='love'){
     let items = loveList.map((t,i)=>`<div class="love-item"><span class="love-num">#${String(i+1).padStart(2,'0')}</span><p>${t}</p></div>`).join('');
     return `<div class="love-page" style="position:absolute;inset:0;overflow-y:auto;">
-      <h3 class="pg-heading">30 Thing I Love About You</h3>
+      <h3 class="pg-heading">30   Things   I   Love   About   YOU</h3>
       <div class="love-grid">${items}</div>
     </div>`;
   }
