@@ -159,7 +159,7 @@ opacity:0.85;
 background:#fff; padding:12px 12px 40px; box-shadow:0 12px 22px rgba(41,32,20,0.28);
 display:inline-block; position:relative;
 }
-.polaroid img{ display:block; width:100%; height:100%; object-fit:cover; filter:saturate(0.94) contrast(1.03); }
+.polaroid img{ display:block; width:100%; height:auto; object-fit:contain; filter:saturate(0.94) contrast(1.03); }
 .polaroid figcaption{
 position:absolute; bottom:8px; left:14px; right:10px; font-family:'Caveat',cursive;
 font-size:16px; color:#3a3a34;
@@ -280,7 +280,7 @@ backface-visibility:hidden;
 .pg-body-grid{ display:flex; gap:22px; align-items:flex-start; }
 .pg-photo-strip{ display:flex; flex-direction:column; gap:14px; flex-shrink:0; }
 .pg-photo{ width:190px; transform:rotate(-3deg); }
-.pg-photo img{ height:190px; }
+.pg-photo img{ max-height:190px; }
 .photo-booth-strip{
 background:#fff; padding:10px; flex-shrink:0; width:190px;
 box-shadow:0 12px 22px rgba(41,32,20,0.28); transform:rotate(-1.5deg);
@@ -333,7 +333,7 @@ content:"♡"; color:var(--burgundy-soft); font-size:15px; margin-right:6px;
 .cover-page p{ font-style:italic; color:#6b6a5f; margin-top:10px;}
 .cover-page-photo{
 background-image: var(--cover-photo-url);
-background-size:98%; background-position:center center; background-repeat:no-repeat; background-color:var(--paper-warm));
+background-size:98%; background-position:center center; background-repeat:no-repeat; background-color:var(--paper-warm);
 }
 .cover-page-photo::before{
 content:""; position:absolute; inset:0;
@@ -345,10 +345,10 @@ background:linear-gradient(180deg, rgba(22,40,31,0.55), rgba(22,40,31,0.25) 45%,
 .book{ min-height:520px; aspect-ratio:auto; }
 .page-face{ padding:28px 22px 24px; }
 .pg-photo{ width:100px; }
-.pg-photo img{ height:100px; }
+.pg-photo img{ max-height:100px; }
 .pg-photo-strip{ gap:10px; }
 .photo-booth-strip{ width:100px; }
-.booth-frame img{ height:85px; }
+.booth-frame img{ max-height:110px; }
 }
 #view-admin{ padding:40px 22px 80px; max-width:1080px; margin:0 auto; }
 .admin-head{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:28px;}
@@ -749,7 +749,7 @@ function pageHTML(p){
     const photoFrames = e.photos.map(url=>`<figure class="${single ? 'polaroid pg-photo' : 'booth-frame'}"><img src="${url}" alt=""></figure>`).join('');
     const strip = e.photos.length ? `<div class="${single ? 'pg-photo-strip' : 'photo-booth-strip'}">${photoFrames}</div>` : '';
     return `<div style="position:relative;height:100%;">
-      <h3 class="pg-heading">A message from ${e.name}</h3>
+      <h3 class="pg-heading">${e.name}</h3>
       <div class="pg-body-grid">
         ${strip}
         <p class="pg-text">${e.text}</p>
@@ -766,7 +766,7 @@ function pageHTML(p){
   if(p.type==='final'){
     return `<div class="cover-page" style="position:absolute;inset:0;">
       <p class="hand" style="font-size:17px;color:var(--gold);">the last page</p>
-      <h3 class="pg-heading">Happy 30th. Here's to every page still unwritten.</h3>
+      <h3 class="pg-heading">Happy 30th!! Here's to every page still unwritten...</h3>
     </div>`;
   }
 }
